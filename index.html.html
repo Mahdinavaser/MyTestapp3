@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry App</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* Main screen container */
+  .screen {
+    flex: 1;
+    padding: 15px;
+    display: none;
+    overflow-y: auto;
+  }
+
+  .active {
+    display: block;
+  }
+
+  /* Home screen styles */
+  .chapter-card {
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+
+  .chapter-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    color: #007bff;
+  }
+
+  .chapter-preview {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 5px;
+  }
+
+  .chapter-content {
+    margin-top: 10px;
+    padding: 10px;
+    border-left: 3px solid #007bff;
+    background: #f1f8ff;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Announcements */
+  .announcement {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    text-align: center;
+    font-size: 1.1em;
+  }
+
+  /* Chatroom */
+  .chatroom {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .chat-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .chat-area {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    padding: 15px;
+    overflow-y: auto;
+  }
+  .chat-placeholder {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #ccc;
+    padding: 8px 0;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+  }
+
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    color: #555;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .nav-item.active {
+    color: #007bff;
+  }
+
+  .nav-item i {
+    display: block;
+    font-size: 1.4em;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .chapter-title { font-size: 1em; }
+    .chapter-preview { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Home Screen -->
+<div id="homeScreen" class="screen active">
+  <h2>📘 The Book</h2>
+  <div class="chapter-card">
+    <div class="chapter-title" onclick="toggleChapter(1)">Chapter 1: The Beginning</div>
+    <div class="chapter-preview">"Hello my name is..."</div>
+    <div id="chapter1" class="chapter-content">Hello my name is</div>
+  </div>
+  <div class="chapter-card">
+    <div class="chapter-title" onclick="toggleChapter(2)">Chapter 2: The Journey</div>
+    <div class="chapter-preview">“Is...”</div>
+    <div id="chapter2" class="chapter-content">is</div>
+  </div>
+  <div class="chapter-card">
+    <div class="chapter-title" onclick="toggleChapter(3)">Chapter 3: The End</div>
+    <div class="chapter-preview">“Mehdi Navaser”</div>
+    <div id="chapter3" class="chapter-content">Mehdi Navaser</div>
+  </div>
+</div>
+
+<!-- Announcements Screen -->
+<div id="announcementsScreen" class="screen">
+  <h2>📢 Announcements</h2>
+  <div class="announcement">Midterm exam is in one week!</div>
+</div>
+
+<!-- Chatroom Screen -->
+<div id="chatroomScreen" class="screen">
+  <div class="chatroom">
+    <div class="chat-title">💬 Welcome to Chemistry Science Chatroom</div>
+    <div class="chat-area">
+      <div class="chat-placeholder">Chat feature coming soon...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="showScreen('homeScreen', this)">
+    <i>🏠</i>
+    Home
+  </div>
+  <div class="nav-item" onclick="showScreen('announcementsScreen', this)">
+    <i>📢</i>
+    Announcements
+  </div>
+  <div class="nav-item" onclick="showScreen('chatroomScreen', this)">
+    <i>💬</i>
+    Chatroom
+  </div>
+</div>
+
+<script>
+  function showScreen(screenId, element) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  function toggleChapter(chapterNumber) {
+    const content = document.getElementById('chapter' + chapterNumber);
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>
